@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/portfolio-developer/static/css/main.26887afd.css",
-    "main.js": "/portfolio-developer/static/js/main.99f9753e.js",
+    "main.css": "/portfolio-developer/static/css/main.628e4009.css",
+    "main.js": "/portfolio-developer/static/js/main.7fe40210.js",
     "static/js/787.0022e730.chunk.js": "/portfolio-developer/static/js/787.0022e730.chunk.js",
     "static/media/zone-jeunnesse.jpg": "/portfolio-developer/static/media/zone-jeunnesse.15da0dfcafde62cdf156.jpg",
     "static/media/icite-parcours.jpg": "/portfolio-developer/static/media/icite-parcours.d8cef968201eba25665d.jpg",
@@ -26,12 +26,12 @@
     "static/media/icite-login.jpg": "/portfolio-developer/static/media/icite-login.c62c438da9b27f7df5ef.jpg",
     "static/media/avatar-profile.jpg": "/portfolio-developer/static/media/avatar-profile.907d0f1f6d8efa6751b6.jpg",
     "index.html": "/portfolio-developer/index.html",
-    "main.26887afd.css.map": "/portfolio-developer/static/css/main.26887afd.css.map",
-    "main.99f9753e.js.map": "/portfolio-developer/static/js/main.99f9753e.js.map",
+    "main.628e4009.css.map": "/portfolio-developer/static/css/main.628e4009.css.map",
+    "main.7fe40210.js.map": "/portfolio-developer/static/js/main.7fe40210.js.map",
     "787.0022e730.chunk.js.map": "/portfolio-developer/static/js/787.0022e730.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.26887afd.css",
-    "static/js/main.99f9753e.js"
+    "static/css/main.628e4009.css",
+    "static/js/main.7fe40210.js"
   ]
 }
