@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/portfolio-developer/static/css/main.92bea331.css",
-    "main.js": "/portfolio-developer/static/js/main.580d1e0c.js",
+    "main.js": "/portfolio-developer/static/js/main.91378254.js",
     "static/js/787.0022e730.chunk.js": "/portfolio-developer/static/js/787.0022e730.chunk.js",
     "static/media/zone-jeunnesse.jpg": "/portfolio-developer/static/media/zone-jeunnesse.15da0dfcafde62cdf156.jpg",
     "static/media/astrubian-tales.png": "/portfolio-developer/static/media/astrubian-tales.ffc5d49d0d32d9de4766.png",
@@ -14,6 +14,7 @@
     "static/media/icite-info.jpg": "/portfolio-developer/static/media/icite-info.8e119d6b59c787158ee1.jpg",
     "static/media/icite-formation-detail.jpg": "/portfolio-developer/static/media/icite-formation-detail.8a2c4e348e59b16cc00f.jpg",
     "static/media/outils-intact-accueil.jpg": "/portfolio-developer/static/media/outils-intact-accueil.b312d2618aea37f708a9.jpg",
+    "static/media/voxel-spore.png": "/portfolio-developer/static/media/voxel-spore.9c9e1c30ce8c5dc6a25a.png",
     "static/media/icite-accueil.jpg": "/portfolio-developer/static/media/icite-accueil.c8ca3523a445ffb8fd2e.jpg",
     "static/media/zoo-granby-lions.jpg": "/portfolio-developer/static/media/zoo-granby-lions.2e6d1e3fcd5bd9292291.jpg",
     "static/media/admin-icite.jpg": "/portfolio-developer/static/media/admin-icite.e395ca09b9a4139403eb.jpg",
@@ -32,11 +33,11 @@
     "static/media/avatar-profile.jpg": "/portfolio-developer/static/media/avatar-profile.907d0f1f6d8efa6751b6.jpg",
     "index.html": "/portfolio-developer/index.html",
     "main.92bea331.css.map": "/portfolio-developer/static/css/main.92bea331.css.map",
-    "main.580d1e0c.js.map": "/portfolio-developer/static/js/main.580d1e0c.js.map",
+    "main.91378254.js.map": "/portfolio-developer/static/js/main.91378254.js.map",
     "787.0022e730.chunk.js.map": "/portfolio-developer/static/js/787.0022e730.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.92bea331.css",
-    "static/js/main.580d1e0c.js"
+    "static/js/main.91378254.js"
   ]
 }
