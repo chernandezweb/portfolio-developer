@@ -1,9 +1,13 @@
 {
   "files": {
-    "main.css": "/portfolio-developer/static/css/main.628e4009.css",
-    "main.js": "/portfolio-developer/static/js/main.ae35808b.js",
+    "main.css": "/portfolio-developer/static/css/main.011587c8.css",
+    "main.js": "/portfolio-developer/static/js/main.2da3879d.js",
     "static/js/787.0022e730.chunk.js": "/portfolio-developer/static/js/787.0022e730.chunk.js",
     "static/media/zone-jeunnesse.jpg": "/portfolio-developer/static/media/zone-jeunnesse.15da0dfcafde62cdf156.jpg",
+    "static/media/poke-catch-rush.png": "/portfolio-developer/static/media/poke-catch-rush.e804208f316c34f7d7bb.png",
+    "static/media/mega-bat-rush.png": "/portfolio-developer/static/media/mega-bat-rush.a4a6ac0f31100b0c017d.png",
+    "static/media/cyber-spore-207.png": "/portfolio-developer/static/media/cyber-spore-207.7f43a87a13a3765ee316.png",
+    "static/media/scorm-maker.png": "/portfolio-developer/static/media/scorm-maker.31787174cff7a6085269.png",
     "static/media/icite-parcours.jpg": "/portfolio-developer/static/media/icite-parcours.d8cef968201eba25665d.jpg",
     "static/media/admin-icite-parcours.jpg": "/portfolio-developer/static/media/admin-icite-parcours.67e18d4e9a847ee4ce06.jpg",
     "static/media/admin-icite-cms.jpg": "/portfolio-developer/static/media/admin-icite-cms.7d431178eba4a34e8f84.jpg",
@@ -26,12 +30,12 @@
     "static/media/icite-login.jpg": "/portfolio-developer/static/media/icite-login.c62c438da9b27f7df5ef.jpg",
     "static/media/avatar-profile.jpg": "/portfolio-developer/static/media/avatar-profile.907d0f1f6d8efa6751b6.jpg",
     "index.html": "/portfolio-developer/index.html",
-    "main.628e4009.css.map": "/portfolio-developer/static/css/main.628e4009.css.map",
-    "main.ae35808b.js.map": "/portfolio-developer/static/js/main.ae35808b.js.map",
+    "main.011587c8.css.map": "/portfolio-developer/static/css/main.011587c8.css.map",
+    "main.2da3879d.js.map": "/portfolio-developer/static/js/main.2da3879d.js.map",
     "787.0022e730.chunk.js.map": "/portfolio-developer/static/js/787.0022e730.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.628e4009.css",
-    "static/js/main.ae35808b.js"
+    "static/css/main.011587c8.css",
+    "static/js/main.2da3879d.js"
   ]
 }
