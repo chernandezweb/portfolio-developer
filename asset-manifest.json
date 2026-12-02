@@ -1,10 +1,10 @@
 {
   "files": {
     "main.css": "/portfolio-developer/static/css/main.92bea331.css",
-    "main.js": "/portfolio-developer/static/js/main.fef092e1.js",
+    "main.js": "/portfolio-developer/static/js/main.580d1e0c.js",
     "static/js/787.0022e730.chunk.js": "/portfolio-developer/static/js/787.0022e730.chunk.js",
     "static/media/zone-jeunnesse.jpg": "/portfolio-developer/static/media/zone-jeunnesse.15da0dfcafde62cdf156.jpg",
-    "static/media/astrubian-tales.png": "/portfolio-developer/static/media/astrubian-tales.417f37fde703491ce0a1.png",
+    "static/media/astrubian-tales.png": "/portfolio-developer/static/media/astrubian-tales.ffc5d49d0d32d9de4766.png",
     "static/media/poke-catch-rush.png": "/portfolio-developer/static/media/poke-catch-rush.e804208f316c34f7d7bb.png",
     "static/media/cyber-spore-207.png": "/portfolio-developer/static/media/cyber-spore-207.7f43a87a13a3765ee316.png",
     "static/media/scorm-maker.png": "/portfolio-developer/static/media/scorm-maker.31787174cff7a6085269.png",
@@ -32,11 +32,11 @@
     "static/media/avatar-profile.jpg": "/portfolio-developer/static/media/avatar-profile.907d0f1f6d8efa6751b6.jpg",
     "index.html": "/portfolio-developer/index.html",
     "main.92bea331.css.map": "/portfolio-developer/static/css/main.92bea331.css.map",
-    "main.fef092e1.js.map": "/portfolio-developer/static/js/main.fef092e1.js.map",
+    "main.580d1e0c.js.map": "/portfolio-developer/static/js/main.580d1e0c.js.map",
     "787.0022e730.chunk.js.map": "/portfolio-developer/static/js/787.0022e730.chunk.js.map"
   },
   "entrypoints": [
     "static/css/main.92bea331.css",
-    "static/js/main.fef092e1.js"
+    "static/js/main.580d1e0c.js"
   ]
 }
