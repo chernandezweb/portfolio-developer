@@ -1,6 +1,6 @@
 {
   "files": {
-    "main.css": "/portfolio-developer/static/css/main.011587c8.css",
+    "main.css": "/portfolio-developer/static/css/main.92bea331.css",
     "main.js": "/portfolio-developer/static/js/main.2da3879d.js",
     "static/js/787.0022e730.chunk.js": "/portfolio-developer/static/js/787.0022e730.chunk.js",
     "static/media/zone-jeunnesse.jpg": "/portfolio-developer/static/media/zone-jeunnesse.15da0dfcafde62cdf156.jpg",
@@ -30,12 +30,12 @@
     "static/media/icite-login.jpg": "/portfolio-developer/static/media/icite-login.c62c438da9b27f7df5ef.jpg",
     "static/media/avatar-profile.jpg": "/portfolio-developer/static/media/avatar-profile.907d0f1f6d8efa6751b6.jpg",
     "index.html": "/portfolio-developer/index.html",
-    "main.011587c8.css.map": "/portfolio-developer/static/css/main.011587c8.css.map",
+    "main.92bea331.css.map": "/portfolio-developer/static/css/main.92bea331.css.map",
     "main.2da3879d.js.map": "/portfolio-developer/static/js/main.2da3879d.js.map",
     "787.0022e730.chunk.js.map": "/portfolio-developer/static/js/787.0022e730.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.011587c8.css",
+    "static/css/main.92bea331.css",
     "static/js/main.2da3879d.js"
   ]
 }
