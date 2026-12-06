@@ -1,91 +1,33 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from "framer-motion";
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faGithub, faLinkedinIn } from '@fortawesome/free-brands-svg-icons';
-import { faEnvelope, faFileDownload, faArrowRight, faBriefcase, faCode } from '@fortawesome/free-solid-svg-icons';
+import {
+    faEnvelope,
+    faFileDownload,
+    faArrowRight,
+    faCheck,
+    faCopy,
+    faMapMarkerAlt,
+    faGlobe,
+    faLayerGroup,
+    faBriefcase,
+    faExternalLinkAlt
+} from '@fortawesome/free-solid-svg-icons';
 import { useAppContext } from "../../useAppState";
 import { useTranslation } from "react-i18next";
 import resumeFR from '../../media/Carlos_Hernandez(FR).pdf';
 import resumeEN from '../../media/Carlos_Hernandez(EN).pdf';
+import avatarProfile from '../../media/avatar-profile.jpg';
+import { impactMetrics, skillGroups, careerTimeline, projects } from '../../data/portfolioData';
 
-const skillGroups = [
-    {
-        labelKey: "skills-cat-languages",
-        items: ["TypeScript", "JavaScript (ES6+)", "SQL", "HTML5 / CSS3 / SASS", "Python", "PHP", "C#", "Bash"]
-    },
-    {
-        labelKey: "skills-cat-frontend",
-        items: ["React.js", "Material UI (MUI)", "Ant Design (AntD)", "Angular", "Responsive SPA", "Web Performance"]
-    },
-    {
-        labelKey: "skills-cat-backend",
-        items: ["Node.js", "GraphQL (Apollo)", "REST APIs", "Sequelize ORM", "Custom CMS", "SAML SSO / JWT / RBAC"]
-    },
-    {
-        labelKey: "skills-cat-tools",
-        items: ["Azure MySQL Flexible Server", "MySQL", "Microsoft Azure", "Terraform", "Docker", "CI/CD (GitHub Actions)", "Git", "Jest"]
-    }
-];
-
-const careerTimeline = [
-    {
-        role_en: "Senior Full Stack Developer",
-        role_fr: "Développeur Full Stack Senior",
-        company: "Intact Insurance (Intact Financial Corporation)",
-        location: "Montreal, QC",
-        period_en: "July 2019 – Present",
-        period_fr: "Juillet 2019 – Présent",
-        bullets_en: [
-            "Architected and scaled iCité, a bilingual enterprise learning platform and administrative CMS ecosystem (React, Node.js, GraphQL, REST APIs, Sequelize ORM, Azure MySQL, SAML SSO, JWT) serving ~31,000 active learners with 136 published learning paths, ~1.5M module enrollments, and ~125,000 progress records.",
-            "Engineered the iCité Administration Portal & in-house CMS, delivering comprehensive tools for course authoring, SCORM-based training, cohort management, automated certification, assessments, and real-time operational reporting.",
-            "Developed Planiflow and internal operational workflow applications (React, Material UI, Node.js APIs, Sequelize, MySQL, SSO integration) centralizing request/task management, milestone tracking, team permissions, and reporting dashboards.",
-            "Contributed to cloud infrastructure, security, and automated delivery: Microsoft Azure, Terraform, Azure MySQL Flexible Server, Apache, PM2, Azure Front Door WAF, and shared GitHub Actions CI/CD workflows used across 86 DEV/PROD repositories."
-        ],
-        bullets_fr: [
-            "Architecture et développement d'iCité, écosystème d'apprentissage et d'administration d'entreprise (React, Node.js, GraphQL, API REST, Sequelize, Azure MySQL, SAML SSO, JWT) desservant environ 31 000 apprenants actifs avec 136 parcours publiés, 1,5M d'inscriptions aux modules et 125 000 dossiers de progression.",
-            "Développement du Portail d'administration et CMS sur mesure iCité, intégrant la création de cours, formations SCORM, gestion des cohortes, certificats automatisés, évaluations et rapports opérationnels en temps réel.",
-            "Conception et maintenance de Planiflow et d'outils de flux opérationnels (React, Material UI, API Node.js, Sequelize, MySQL, SSO) centralisant la gestion des requêtes/tâches, le suivi des jalons, les permissions d'équipe et les tableaux de bord.",
-            "Contribution à l'infrastructure infonuagique, à la sécurité et à la livraison continue : Microsoft Azure, Terraform, Azure MySQL, Apache, PM2, Azure Front Door & WAF et pipelines CI/CD partagés (GitHub Actions) sur 86 dépôts DEV/PROD."
-        ]
-    },
-    {
-        role_en: "Full Stack & Mobile Web Developer",
-        role_fr: "Développeur Web Full Stack & Mobile",
-        company: "Version 10",
-        location: "Montreal, QC",
-        period_en: "July 2018 – July 2019",
-        period_fr: "Juillet 2018 – Juillet 2019",
-        bullets_en: [
-            "Engineered and launched the cross-platform web and mobile application Léger Opinion (LÉO) across Web, iOS, and Android using Angular, TypeScript, and REST APIs, serving tens of thousands of active survey panelists across Canada.",
-            "Developed high-traffic, CMS-driven web applications and digital platforms for major national media and enterprise clients including Radio-Canada, Télé-Québec, ICI Explora, ICI ARTV, and Léger Marketing (Indice du bonheur).",
-            "Built real-time interactive digital applications for the Granby Zoo and LÜ / Radio-Canada using C# and modern component architectures."
-        ],
-        bullets_fr: [
-            "Développement et déploiement de l'application web et mobile multiplateforme Léger Opinion (LÉO) sur Web, iOS et Android avec Angular, TypeScript et API REST, utilisée par des dizaines de milliers de panélistes au Canada.",
-            "Réalisation de plateformes web à fort trafic propulsées par un CMS sur mesure pour Radio-Canada, Télé-Québec, ICI Explora, ICI ARTV et Léger Marketing (Indice du bonheur).",
-            "Création d'applications interactives en temps réel pour le Zoo de Granby et LÜ / Radio-Canada."
-        ]
-    },
-    {
-        role_en: "Front-End Web Developer",
-        role_fr: "Développeur Web Front-End",
-        company: "Mirum Digital Agency (WPP)",
-        location: "Montreal, QC",
-        period_en: "March 2017 – August 2017",
-        period_fr: "Mars 2017 – Août 2017",
-        bullets_en: [
-            "Developed responsive front-end web interfaces and reusable UI components using JavaScript, HTML, CSS, and PHP for enterprise clients including TD Canada Trust, Adidas, Dairy Farmers of Canada, and UGO."
-        ],
-        bullets_fr: [
-            "Développement d'interfaces web réactives et de composants UI réutilisables avec JavaScript, HTML, CSS et PHP pour TD Canada Trust, Adidas, Producteurs laitiers du Canada et UGO."
-        ]
-    }
-];
+const featuredProjects = projects.filter(p => p.featured);
 
 const Home = () => {
     const { t } = useTranslation();
     const { state, actions } = useAppContext();
+    const [copied, setCopied] = useState(false);
 
     useEffect(() => {
         actions.setPageName('Home');
@@ -93,97 +35,228 @@ const Home = () => {
 
     const isFr = state.lang === 'fr';
 
+    const handleCopyEmail = () => {
+        if (navigator.clipboard?.writeText) {
+            navigator.clipboard.writeText('chernandezweb@gmail.com').then(() => {
+                setCopied(true);
+                setTimeout(() => setCopied(false), 2200);
+            }).catch(() => {});
+        }
+    };
+
     return (
         <motion.div
             className="home-page"
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.25 }}
         >
-            <div className="top-section">
-                <div className="name-side">
-                    <span className="role-badge">{t('home-page-full-stack-dev')}</span>
-                    <h1>Carlos Hernandez</h1>
-                    <p className="hero-subtitle">{t('home-page-hero-subtitle')}</p>
-                    <div className="hero-actions">
-                        <Link to="/portfolio-developer/portfolio" className="primary-cta-btn">
-                            {t('home-page-view-portfolio')} <FontAwesomeIcon icon={faArrowRight} />
+            {/* HERO SECTION */}
+            <section className="hero-section">
+                <div className="hero-glow" aria-hidden="true" />
+                <div className="section-inner hero-grid">
+                    <div className="hero-copy">
+                        <h1 className="hero-title">
+                            {t('hero-headline-1')}{' '}
+                            <span className="hero-title-accent">{t('hero-headline-2')}</span>
+                        </h1>
+
+                        <p className="hero-subtitle">
+                            {t('home-page-hero-subtitle')}
+                        </p>
+
+                        <div className="hero-actions">
+                            <Link to="/portfolio-developer/portfolio" className="btn btn-primary">
+                                <span>{t('home-page-view-portfolio')}</span>
+                                <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+                            </Link>
+
+                            <a href={resumeEN} target="_blank" rel="noreferrer" className="btn btn-secondary">
+                                <FontAwesomeIcon icon={faFileDownload} aria-hidden="true" />
+                                <span>{t('home-page-download-resume')} (EN)</span>
+                            </a>
+
+                            <a href={resumeFR} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                                <FontAwesomeIcon icon={faFileDownload} aria-hidden="true" />
+                                <span>{t('home-page-download-resume')} (FR)</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    {/* DEVELOPER PROFILE BENTO CARD */}
+                    <aside className="profile-bento-card" aria-label="Developer profile summary">
+                        <div className="profile-card-head">
+                            <img
+                                src={avatarProfile}
+                                alt="Carlos Hernandez portrait"
+                                className="profile-avatar"
+                                width="64"
+                                height="64"
+                            />
+                            <div>
+                                <div className="profile-name">Carlos Hernandez</div>
+                                <div className="profile-role">{t('profile-role-value')}</div>
+                            </div>
+                        </div>
+
+                        <div className="profile-meta-list">
+                            <div className="profile-meta-row">
+                                <span className="meta-label">
+                                    <FontAwesomeIcon icon={faMapMarkerAlt} aria-hidden="true" /> {t('profile-location-label')}
+                                </span>
+                                <span className="meta-value">{t('profile-location-value')}</span>
+                            </div>
+                            <div className="profile-meta-row">
+                                <span className="meta-label">
+                                    <FontAwesomeIcon icon={faGlobe} aria-hidden="true" /> {t('profile-languages-label')}
+                                </span>
+                                <span className="meta-value">{t('profile-languages-value')}</span>
+                            </div>
+                            <div className="profile-meta-row">
+                                <span className="meta-label">
+                                    <FontAwesomeIcon icon={faLayerGroup} aria-hidden="true" /> {t('profile-focus-label')}
+                                </span>
+                                <span className="meta-value meta-mono">{t('profile-focus-value')}</span>
+                            </div>
+                        </div>
+
+                        <div className="profile-card-footer">
+                            <button
+                                type="button"
+                                className={`copy-email-btn ${copied ? 'is-copied' : ''}`}
+                                onClick={handleCopyEmail}
+                            >
+                                <FontAwesomeIcon icon={copied ? faCheck : faCopy} aria-hidden="true" />
+                                <span>{copied ? t('hero-email-copied') : 'chernandezweb@gmail.com'}</span>
+                            </button>
+
+                            <div className="social-icon-group">
+                                <a
+                                    href="https://github.com/chernandezweb"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="social-icon-btn"
+                                    aria-label="GitHub profile"
+                                >
+                                    <FontAwesomeIcon icon={faGithub} aria-hidden="true" />
+                                </a>
+                                <a
+                                    href="https://www.linkedin.com/in/carlos-hernandez-7a0177133/"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="social-icon-btn"
+                                    aria-label="LinkedIn profile"
+                                >
+                                    <FontAwesomeIcon icon={faLinkedinIn} aria-hidden="true" />
+                                </a>
+                                <a
+                                    href="mailto:chernandezweb@gmail.com"
+                                    className="social-icon-btn"
+                                    aria-label="Send email"
+                                >
+                                    <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
+                                </a>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            {/* IMPACT METRICS BENTO STRIP */}
+            <section className="metrics-section" aria-label="Career impact metrics">
+                <div className="section-inner">
+                    <div className="metrics-grid">
+                        {impactMetrics.map((m) => (
+                            <div className="metric-card" key={m.id}>
+                                <div className="metric-value">{m.value}</div>
+                                <div className="metric-label">{isFr ? m.label_fr : m.label_en}</div>
+                                <div className="metric-detail">{isFr ? m.detail_fr : m.detail_en}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* FEATURED CASE STUDIES PREVIEW */}
+            <section className="content-section">
+                <div className="section-inner">
+                    <div className="section-header-row">
+                        <div>
+                            <span className="section-eyebrow">{t('featured-eyebrow')}</span>
+                            <h2 className="section-title">
+                                {t('featured-title-1')} <span>{t('featured-title-2')}</span>
+                            </h2>
+                        </div>
+                        <Link to="/portfolio-developer/portfolio" className="section-link-cta">
+                            <span>{t('featured-view-all')}</span>
+                            <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
                         </Link>
-                        <div className="links">
-                            <a href="https://github.com/chernandezweb" target="_blank" rel="noreferrer" aria-label="GitHub">
-                                <FontAwesomeIcon icon={faGithub} />
-                            </a>
-                            <a href="https://www.linkedin.com/in/carlos-hernandez-7a0177133/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
-                                <FontAwesomeIcon icon={faLinkedinIn} />
-                            </a>
-                            <a href="mailto:chernandezweb@gmail.com" aria-label="Email">
-                                <FontAwesomeIcon icon={faEnvelope} />
-                            </a>
-                        </div>
+                    </div>
+
+                    <div className="featured-grid">
+                        {featuredProjects.map((project) => (
+                            <article className="featured-card" key={project.id}>
+                                <Link to="/portfolio-developer/portfolio" className="featured-thumb-link">
+                                    <div className="browser-chrome" aria-hidden="true">
+                                        <span /><span /><span />
+                                    </div>
+                                    <div className="featured-thumb-wrap">
+                                        <img
+                                            src={project.images[0]}
+                                            alt={isFr && project.title_fr ? project.title_fr : project.title}
+                                            loading="lazy"
+                                        />
+                                    </div>
+                                </Link>
+
+                                <div className="featured-card-body">
+                                    <div className="featured-card-meta">
+                                        <span className="company-chip">{isFr ? project.company.replace('Intact Insurance', 'Intact Assurance') : project.company}</span>
+                                        <span className="year-label">{isFr ? project.year.replace('Present', 'Présent') : project.year}</span>
+                                    </div>
+                                    <h3 className="featured-card-title">
+                                        {isFr && project.title_fr ? project.title_fr : project.title}
+                                    </h3>
+                                    <p className="featured-impact-line">
+                                        {isFr ? project.impact_fr : project.impact_en}
+                                    </p>
+                                    <div className="tech-pill-row">
+                                        {project.tech.slice(0, 5).map((item) => (
+                                            <span className="tech-pill" key={item}>{item}</span>
+                                        ))}
+                                    </div>
+                                    <div className="featured-card-links">
+                                        <Link to="/portfolio-developer/portfolio" className="inline-link">
+                                            {t('home-page-view-portfolio')} <FontAwesomeIcon icon={faArrowRight} aria-hidden="true" />
+                                        </Link>
+                                        {project.url && (
+                                            <a href={project.url} target="_blank" rel="noreferrer" className="inline-link-muted" aria-label={`Visit ${project.title}`}>
+                                                <FontAwesomeIcon icon={faExternalLinkAlt} aria-hidden="true" />
+                                            </a>
+                                        )}
+                                    </div>
+                                </div>
+                            </article>
+                        ))}
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <div className="bottom-section">
-                <div className="about-grid">
-                    <div className="about-me-side">
-                        <h2 className="section-heading">
-                            {t('home-page-about-me-label-1')} <span>{t('home-page-about-me-label-2')}</span>
+            {/* TECHNICAL STACK BENTO GRID */}
+            <section className="content-section surface-alt">
+                <div className="section-inner">
+                    <div className="section-header-block">
+                        <span className="section-eyebrow">{t('skills-eyebrow')}</span>
+                        <h2 className="section-title">
+                            {t('home-page-skills-title-1')} <span>{t('home-page-skills-title-2')}</span>
                         </h2>
-                        <p className="about-me-text">{t('home-page-about-me-text')}</p>
-                        <div className="resume-actions">
-                            <a href={resumeEN} target="_blank" rel="noreferrer" className="resume-link">
-                                <button className="resume-btn">
-                                    <FontAwesomeIcon icon={faFileDownload} /> {t('home-page-download-resume')} (EN)
-                                </button>
-                            </a>
-                            <a href={resumeFR} target="_blank" rel="noreferrer" className="resume-link">
-                                <button className="resume-btn resume-btn-outline">
-                                    <FontAwesomeIcon icon={faFileDownload} /> {t('home-page-download-resume')} (FR)
-                                </button>
-                            </a>
-                        </div>
                     </div>
 
-                    <div className="infos-side">
-                        <div className="info-row">
-                            <span>{t('home-page-role-label')}</span>
-                            <span>{t('home-page-role-value')}</span>
-                        </div>
-                        <div className="info-row">
-                            <span>{t('home-page-experience-label')}</span>
-                            <span>{t('home-page-experience-value')}</span>
-                        </div>
-                        <div className="info-row">
-                            <span>{t('home-page-languages')}</span>
-                            <span>{t('home-page-languages-text')}</span>
-                        </div>
-                        <div className="info-row">
-                            <span>{t('home-page-address')}</span>
-                            <span>Montreal, QC, Canada (EST / UTC-5)</span>
-                        </div>
-                        <div className="info-row">
-                            <span>{t('home-page-email')}</span>
-                            <span><a href="mailto:chernandezweb@gmail.com">chernandezweb@gmail.com</a></span>
-                        </div>
-                        <div className="info-row">
-                            <span>{t('home-page-phone')}</span>
-                            <span><a href="tel:+15146922706">(514) 692-2706</a></span>
-                        </div>
-                    </div>
-                </div>
-
-                <div className="skills-section">
-                    <h2 className="section-heading">
-                        <FontAwesomeIcon icon={faCode} className="section-icon" />
-                        {t('home-page-skills-title-1')} <span>{t('home-page-skills-title-2')}</span>
-                    </h2>
-                    <div className="skills-grid">
+                    <div className="skills-bento-grid">
                         {skillGroups.map((group) => (
-                            <div className="skill-card" key={group.labelKey}>
-                                <h3>{t(group.labelKey)}</h3>
-                                <div className="skill-pills">
+                            <div className="skill-bento-card" key={group.id}>
+                                <h3 className="skill-card-title">{t(group.labelKey)}</h3>
+                                <div className="skill-pill-wrap">
                                     {group.items.map((skill) => (
                                         <span className="skill-pill" key={skill}>{skill}</span>
                                     ))}
@@ -192,32 +265,75 @@ const Home = () => {
                         ))}
                     </div>
                 </div>
+            </section>
 
-                <div className="experience-section">
-                    <h2 className="section-heading">
-                        <FontAwesomeIcon icon={faBriefcase} className="section-icon" />
-                        {t('home-page-career-title-1')} <span>{t('home-page-career-title-2')}</span>
-                    </h2>
-                    <div className="timeline">
-                        {careerTimeline.map((job, idx) => (
-                            <div className="timeline-item" key={idx}>
-                                <div className="timeline-header">
+            {/* WORK EXPERIENCE TIMELINE */}
+            <section className="content-section">
+                <div className="section-inner">
+                    <div className="section-header-block">
+                        <span className="section-eyebrow">{t('career-eyebrow')}</span>
+                        <h2 className="section-title">
+                            {t('home-page-career-title-1')} <span>{t('home-page-career-title-2')}</span>
+                        </h2>
+                    </div>
+
+                    <div className="career-timeline">
+                        {careerTimeline.map((job) => (
+                            <article className="career-card" key={job.id}>
+                                <div className="career-card-header">
                                     <div>
-                                        <h3>{isFr ? job.role_fr : job.role_en}</h3>
-                                        <span className="timeline-company">{job.company} • {job.location}</span>
+                                        <h3 className="career-role">{isFr ? job.role_fr : job.role_en}</h3>
+                                        <div className="career-company">
+                                            <FontAwesomeIcon icon={faBriefcase} aria-hidden="true" />
+                                            <span>{job.company} • {job.location}</span>
+                                        </div>
                                     </div>
-                                    <span className="timeline-period">{isFr ? job.period_fr : job.period_en}</span>
+                                    <span className="career-period">{isFr ? job.period_fr : job.period_en}</span>
                                 </div>
-                                <ul>
-                                    {(isFr ? job.bullets_fr : job.bullets_en).map((b, i) => (
-                                        <li key={i}>{b}</li>
+
+                                <ul className="career-bullets">
+                                    {(isFr ? job.bullets_fr : job.bullets_en).map((bullet, idx) => (
+                                        <li key={idx}>{bullet}</li>
                                     ))}
                                 </ul>
-                            </div>
+
+                                <div className="tech-pill-row">
+                                    {job.stack.map((tech) => (
+                                        <span className="tech-pill" key={tech}>{tech}</span>
+                                    ))}
+                                </div>
+                            </article>
                         ))}
                     </div>
                 </div>
-            </div>
+            </section>
+
+            {/* CONTACT CTA & FOOTER */}
+            <footer className="site-footer">
+                <div className="section-inner">
+                    <div className="cta-banner">
+                        <div className="cta-banner-copy">
+                            <span className="section-eyebrow">{t('cta-eyebrow')}</span>
+                            <h2>{t('cta-title')}</h2>
+                            <p>{t('cta-subtitle')}</p>
+                        </div>
+                        <div className="cta-banner-actions">
+                            <a href="mailto:chernandezweb@gmail.com" className="btn btn-primary">
+                                <FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />
+                                <span>chernandezweb@gmail.com</span>
+                            </a>
+                            <a href="https://www.linkedin.com/in/carlos-hernandez-7a0177133/" target="_blank" rel="noreferrer" className="btn btn-secondary">
+                                <FontAwesomeIcon icon={faLinkedinIn} aria-hidden="true" />
+                                <span>LinkedIn</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div className="footer-bottom">
+                        <span>© {new Date().getFullYear()} Carlos Hernandez — Montreal, QC</span>
+                    </div>
+                </div>
+            </footer>
         </motion.div>
     );
 };
