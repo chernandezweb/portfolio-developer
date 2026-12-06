@@ -242,6 +242,35 @@ export const projects = [
         tech: ["React 19", "TypeScript", "Node.js", "Netlify Functions", "Netlify Blobs", "PostgreSQL", "Vitest"]
     },
     {
+        id: "triageflow",
+        featured: true,
+        title: "TriageFlow — Applied AI Incident & Support Triage Console",
+        title_fr: "TriageFlow — Console IA de triage d'incidents et de support",
+        company: "Open-Source Full-Stack Project",
+        year: "2026",
+        category: "fullstack",
+        impact_en: "SSE Streaming AI • Schema Validation & Fallback • RBAC • HookPulse Bridge",
+        impact_fr: "IA en streaming SSE • Validation de schéma & repli • RBAC • Pont HookPulse",
+        images: [
+            require('../media/triageflow.png')
+        ],
+        desc_en: "Applied AI support and incident operations console built with React 19, TypeScript, Vite, Netlify Functions, Server-Sent Events (SSE) streaming, and Netlify Blobs. Streams structured severity classification (P0–P3), root-cause hypotheses, recommended next actions, and editable customer replies with strict JSON validation, deterministic fallback, live Admin/Agent/Viewer RBAC enforcement, an immutable audit trail, and SSRF-protected webhook dispatch to HookPulse.",
+        desc_fr: "Console opérationnelle IA de triage d'incidents et de support développée avec React 19, TypeScript, Vite, Netlify Functions, streaming Server-Sent Events (SSE) et Netlify Blobs. Diffuse en direct la classification de sévérité (P0–P3), l'hypothèse de cause racine, les actions recommandées et les réponses clients modifiables avec validation JSON stricte, repli déterministe, contrôle d'accès RBAC (Admin/Agent/Viewer), journal d'audit et envoi webhook protégé contre le SSRF vers HookPulse.",
+        highlights_en: [
+            "Real-time SSE streaming AI triage (Gemini SDK) with strict JSON schema validation and automatic deterministic fallback",
+            "End-to-end Role-Based Access Control (Admin / Agent / Viewer) enforced in both UI and backend APIs (403 Forbidden)",
+            "Human-in-the-loop reply approval, persistent audit log, SSRF-safe HookPulse dispatch, and 12/12 passing Vitest tests"
+        ],
+        highlights_fr: [
+            "Triage IA en streaming SSE (SDK Gemini) avec validation stricte du schéma JSON et repli déterministe automatique",
+            "Contrôle d'accès par rôles (Admin / Agent / Viewer) appliqué côté interface et API serveur (403 Forbidden)",
+            "Validation humaine des réponses, journal d'audit persistant, envoi anti-SSRF vers HookPulse et 12/12 tests Vitest"
+        ],
+        url: "https://triageflow-console.netlify.app",
+        githubUrl: "https://github.com/chernandezweb/triageflow",
+        tech: ["React 19", "TypeScript", "Node.js", "Gemini AI", "SSE Streaming", "RBAC", "Vitest"]
+    },
+    {
         id: "leger-opinion",
         featured: false,
         title: "Léger Opinion (LÉO) — Cross-Platform Web & Mobile App",
